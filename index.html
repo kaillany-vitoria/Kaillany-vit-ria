@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kaillany Lash Designer</title>
+<style>
+  /* Reset / Geral */
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial, sans-serif;background:#000;color:#fff;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .container{width:92%;max-width:1100px;margin:0 auto;padding:24px}
+
+  /* Header */
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(212,175,55,.12)}
+  .logo{color:#d4af37;font-weight:700;font-size:1.4rem}
+  nav ul{display:flex;gap:12px;list-style:none;padding:0;margin:0}
+  nav a{color:#fff;padding:6px 8px;font-weight:600}
+  nav a:hover{color:#d4af37}
+  .btn-whatsapp{background:#d4af37;color:#000;padding:8px 14px;border-radius:8px;font-weight:700}
+
+  /* Hero */
+  .hero{padding:48px 0;text-align:center}
+  .hero h1{color:#d4af37;font-size:2rem;margin:0 0 12px}
+  .hero p{max-width:760px;margin:0 auto 18px;color:#ddd}
+
+  /* Sobre */
+  .about{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:28px 0;background:#0f0f10;border-radius:10px}
+  .about .img{flex:1;min-width:220px;text-align:center}
+  .about img{width:100%;max-width:300px;border-radius:14px;border:3px solid #d4af37;display:inline-block}
+  .about .txt{flex:2;min-width:260px}
+  .about h2{margin:0 0 8px;color:#d4af37}
+  .about h3{margin:0 0 12px;color:#fff;font-weight:600}
+  .about p{color:#e6e6e6;margin-bottom:8px}
+
+  /* Booking */
+  .booking{padding:32px 0}
+  .booking-card{background:#0f0f10;padding:18px;border-radius:12px;border:2px solid rgba(212,175,55,.06);max-width:760px;margin:0 auto}
+  .booking h3{color:#d4af37;margin:0 0 12px;text-align:center}
+  form{display:grid;gap:10px}
+  input[type="text"], input[type="tel"], input[type="date"], select, input[type="time"]{
+    width:100%;padding:12px;border-radius:8px;border:1px solid rgba(212,175,55,.12);background:#000;color:#fff;
+  }
+  .row{display:flex;gap:10px}
+  .row .col{flex:1}
+  .btn-submit{background:#d4af37;color:#000;padding:12px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+  .btn-submit:hover{opacity:.95}
+
+  /* Portfolio */
+  .portfolio{padding:30px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .grid img{width:100%;max-width:220px;border-radius:10px;border:2px solid #d4af37;display:block;margin:0 auto;object-fit:cover;height:140px}
+  .grid img:hover{transform:scale(1.03);transition:.25s}
+
+  /* Services & Tables */
+  .services{padding:30px 0}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{padding:10px;border:1px solid rgba(212,175,55,.12);text-align:center}
+  th{background:#d4af37;color:#000}
+
+  /* Footer */
+  footer{padding:20px 0;border-top:1px solid rgba(212,175,55,.08);text-align:center;color:#bbb}
+
+  /* Small screens */
+  @media (max-width:720px){
+    .about{padding:16px}
+    .grid img{height:110px}
+  }
+</style>
+</head>
+<body>
+
+<header class="container">
+  <div class="logo">Kaillany Lash Designer</div>
+  <nav>
+    <ul>
+      <li><a href="#about">Sobre</a></li>
+      <li><a href="#booking">Agendar</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#services">Serviços</a></li>
+      <li><a href="#policy">Políticas</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+  </nav>
+  <a class="btn-whatsapp" href="https://wa.me/5511978810028" target="_blank">Agendar</a>
+</header>
+
+<main class="container">
+
+  <!-- Sobre -->
+  <section id="about" class="about" aria-label="Sobre a profissional">
+    <div class="img">
+      <img src="./foto de perfil.png" alt=img src="./foto1.png" >>
+    </div>
+    <div class="txt">
+      <h2>Kaillany Lash Designer</h2>
+      <h3>Especialista em extensão de cílios</h3>
+      <p>Com anos de experiência, Kaillany transforma olhares com técnicas personalizadas e atenção aos detalhes. Cada aplicação é feita com cuidado, garantindo resultado natural, elegante e duradouro.</p>
+      <p>Atendimento com segurança, higiene e materiais de alta qualidade.</p>
+    </div>
+  </section>
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Apresentação">
+    <h1>✨ Realce seu olhar com perfeição</h1>
+    <p>Agende seu horário online — escolha o dia e selecione entre os horários disponíveis. Evitamos conflitos mostrando apenas horários livres.</p>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking" class="booking" aria-label="Agendamento">
+    <div class="booking-card" role="region" aria-labelledby="bookTitle">
+      <h3 id="bookTitle">📅 Agende seu horário</h3>
+
+      <!-- Aviso / status -->
+      <div id="bookingStatus" style="display:none;margin-bottom:10px;padding:10px;border-radius:8px;"></div>
+
+      <form id="bookingForm" autocomplete="off">
+        <input type="text" id="nome" placeholder="Seu nome" required>
+        <input type="tel" id="telefone" placeholder="Telefone / WhatsApp (ex.: 11988885555)" required>
+        <select id="servico" required>
+          <option value="">Selecione o serviço</option>
+          <option value="Volume Árabe">Volume Árabe</option>
+          <option value="Volume Brasileiro">Volume Brasileiro</option>
+          <option value="Fox Eyes">Fox Eyes</option>
+          <option value="Volume Glamour">Volume Glamour</option>
+          <option value="Designer personalizado">Designer personalizado</option>
+          <option value="Designer + henna">Designer + henna</option>
+        </select>
+
+        <div class="row">
+          <div class="col">
+            <!-- Date input (user selects a date) -->
+            <input type="date" id="data" required>
+          </div>
+          <div class="col">
+            <!-- Time select will be populated dynamically -->
+            <select id="hora" required>
+              <option value="">Selecione a data primeiro</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-submit" type="submit">Confirmar agendamento</button>
+      </form>
+
+      <p style="font-size:0.9rem;color:#d0d0d0;margin-top:10px;text-align:center">Os horários exibidos são apenas os que ainda não foram reservados para a data escolhida.</p>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="portfolio" aria-label="Portfólio">
+    <h3 style="color:#d4af37;text-align:center;margin-bottom:12px">Meus Trabalhos</h3>
+    <div class="grid">
+      <img src="./foto1.png" alt="Trabalho 1">
+      <img src="./foto2.png" alt="Trabalho 2">
+      <img src="./foto3.png" alt="Trabalho 3">
+      <img src="./foto4.png" alt="Trabalho 4">
+      <img src="./foto5.png" alt="Trabalho 5">
+      <img src="./foto6.png" alt="Trabalho 6">
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services" aria-label="Serviços">
+    <h3 style="color:#d4af37;text-align:center;margin-bottom:12px">Serviços e Preços</h3>
+    <table aria-label="Tabela de serviços">
+      <thead>
+        <tr><th>Procedimento</th><th>Aplicação (R$)</th><th>Manutenção 15 dias (R$)</th><th>Manutenção 21 dias (R$)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Volume Árabe</td><td>120</td><td>80</td><td>90</td></tr>
+        <tr><td>Volume Brasileiro</td><td>110</td><td>70</td><td>80</td></tr>
+        <tr><td>Fox Eyes</td><td>130</td><td>85</td><td>95</td></tr>
+        <tr><td>Volume Glamour</td><td>130</td><td>85</td><td>95</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Policy -->
+  <section id="policy" class="services" aria-label="Políticas">
+    <h3 style="color:#d4af37;text-align:center;margin-bottom:12px">Política de Agendamento</h3>
+    <div style="max-width:800px;margin:0 auto;color:#d0d0d0">
+      <p>Será tolerado até 10 minutos de atraso; após esse tempo poderemos cancelar o atendimento.</p>
+      <p>Para garantir o horário, pode ser solicitado um sinal de R$50,00 (abatido no dia).</p>
+      <p>Remarcar ou cancelar com ao menos 24 horas de antecedência. Sem aviso, o sinal não será devolvido.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <p>📞 WhatsApp: <a href="https://wa.me/5511978810028" target="_blank">(11) 97881-0028</a> • 📸 <a href="https://www.instagram.com/kaillany_lashdesigner" target="_blank">@kaillany_lashdesigner</a></p>
+    <p style="color:#888;margin-top:6px">© 2025 Kaillany Lash Designer</p>
+  </div>
+</footer>
+
+<!-- WhatsApp fixed -->
+<a href="https://wa.me/5511978810028" target="_blank" aria-label="WhatsApp" style="position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;border-radius:50%;padding:14px;font-size:20px;z-index:999">💬</a>
+
+<!-- Firebase + Script -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getDatabase, ref, push, get, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+  // === CONFIG - mantenha as credenciais do seu projeto ===
+  const firebaseConfig = {
+    apiKey: "AIzaSyCJjehHBvogK-yh8IsB621MwsCIjLeXW7o",
+    authDomain: "kaillanylash.firebaseapp.com",
+    databaseURL: "https://kaillanylash-default-rtdb.firebaseio.com",
+    projectId: "kaillanylash",
+    storageBucket: "kaillanylash.appspot.com",
+    messagingSenderId: "306170742757",
+    appId: "1:306170742757:web:f11cbd710ef5e647b0d10c",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const agRef = ref(db, 'agendamentos');
+
+  // Horários fixos disponíveis (conforme você confirmou)
+  const HORARIOS = ["09:00","10:00","11:00","13:00","14:00","15:00","16:00"];
+
+  // Elements
+  const dataInput = document.getElementById('data');
+  const horaSelect = document.getElementById('hora');
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingStatus = document.getElementById('bookingStatus');
+
+  // Armazena agendamentos localmente (atualizado em tempo real)
+  let agendamentosCache = {};
+
+  // Função: popula select de horários com apenas os horários livres para a data selecionada
+  function atualizarOpcoesHorario() {
+    const date = dataInput.value; // formato YYYY-MM-DD
+    horaSelect.innerHTML = '';
+
+    if (!date) {
+      horaSelect.innerHTML = '<option value="">Selecione a data primeiro</option>';
+      horaSelect.disabled = true;
+      return;
+    }
+
+    // coletar horários ocupados da data (do cache)
+    const ags = Object.values(agendamentosCache || {});
+    const ocupados = ags.filter(a => a.data === date && a.status !== 'Cancelado').map(a => a.hora);
+
+    // inserir opções: apenas horários que NÃO estão ocupados
+    const livres = HORARIOS.filter(h => !ocupados.includes(h));
+    if (livres.length === 0) {
+      horaSelect.innerHTML = '<option value="">Nenhum horário disponível nesta data</option>';
+      horaSelect.disabled = true;
+      return;
+    }
+
+    horaSelect.disabled = false;
+    horaSelect.appendChild(new Option('Selecione o horário', ''));
+    livres.forEach(h => horaSelect.appendChild(new Option(h, h)));
+  }
+
+  // Escuta realtime - atualiza cache e select automaticamente
+  onValue(agRef, snapshot => {
+    agendamentosCache = snapshot.val() || {};
+    // Se o usuário já escolheu data, atualiza as opções
+    if (dataInput.value) atualizarOpcoesHorario();
+  });
+
+  // Quando data muda, atualiza opções
+  dataInput.addEventListener('change', () => {
+    atualizarOpcoesHorario();
+    bookingStatus.style.display = 'none';
+  });
+
+  // Função de feedback
+  function showStatus(text, type = 'info') {
+    bookingStatus.style.display = 'block';
+    bookingStatus.textContent = text;
+    if (type === 'ok') {
+      bookingStatus.style.background = '#dff0d8';
+      bookingStatus.style.color = '#083106';
+    } else if (type === 'error') {
+      bookingStatus.style.background = '#f8d7da';
+      bookingStatus.style.color = '#61121b';
+    } else {
+      bookingStatus.style.background = '#fff3cd';
+      bookingStatus.style.color = '#665820';
+    }
+    setTimeout(()=> bookingStatus.style.display = 'none', 5000);
+  }
+
+  // Submit do formulário
+  bookingForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nome = document.getElementById('nome').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const servico = document.getElementById('servico').value;
+    const data = document.getElementById('data').value;
+    const hora = document.getElementById('hora').value;
+
+    if (!nome || !telefone || !servico || !data || !hora) {
+      showStatus('Preencha todos os campos.', 'error');
+      return;
+    }
+
+    try {
+      // Checagem final: garante que não existe um agendamento confirmado ou pendente na mesma data/hora
+      const snapshot = await get(agRef);
+      const current = snapshot.val() || {};
+      const conflito = Object.values(current).some(a => a.data === data && a.hora === hora && a.status !== 'Cancelado');
+
+      if (conflito) {
+        showStatus('Desculpe — esse horário acabou de ser reservado. Escolha outro horário.', 'error');
+        // atualiza as opções disponíveis
+        agendamentosCache = current;
+        atualizarOpcoesHorario();
+        return;
+      }
+
+      // Se tudo ok, cria o agendamento (status Pendente por padrão)
+      await push(agRef, { nome, telefone, servico, data, hora, status: 'Pendente' });
+
+      showStatus('Agendamento realizado com sucesso! Em breve a profissional confirmará.', 'ok');
+      bookingForm.reset();
+      horaSelect.innerHTML = '<option value="">Selecione a data primeiro</option>';
+      horaSelect.disabled = true;
+    } catch (err) {
+      console.error(err);
+      showStatus('Erro ao enviar agendamento. Tente novamente.', 'error');
+    }
+  });
+
+  // Inicializa campo de hora desabilitado
+  horaSelect.disabled = true;
+  horaSelect.innerHTML = '<option value="">Selecione a data primeiro</option>';
+
+</script>
+</body>
+</html>
